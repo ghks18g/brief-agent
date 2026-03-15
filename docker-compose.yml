@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    container_name: freddie-briefing-agent
+    env_file:
+      - .env
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    volumes:
+      # gws OAuth 크레덴셜 (Gmail 조회용)
+      - ${HOME}/.config/gws:/root/.config/gws:ro
+    restart: unless-stopped
